@@ -6,7 +6,6 @@
  */
 const SHEET_NAME = "Enquiries";
 const HEADERS = ["ID", "Submitted at (UTC)", "Name", "Email", "Company", "Job title", "Task", "Message", "Status"];
-const TASKS = ["Documents", "Search", "Tickets", "Legacy code", "Other"];
 const MAX_PER_HOUR = 30; // across all visitors; Apps Script can't see IP addresses
 
 function doPost(e) {
@@ -47,7 +46,7 @@ function validate_(input) {
     v.email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) &&
     v.company && v.company.length <= 150 &&
     v.jobTitle.length <= 100 &&
-    TASKS.indexOf(v.task) !== -1 &&
+    v.task && v.task.length <= 50 && // the list itself is in site/index.html
     v.message.length >= 20 && v.message.length <= 3000;
   return valid ? v : null;
 }

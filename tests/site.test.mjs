@@ -53,11 +53,19 @@ test("saves a valid enquiry under a header row", () => {
 
 test("rejects missing, invalid and oversized values", () => {
   const { rows, post } = backend();
-  for (const change of [{ name: "" }, { email: "nope" }, { company: " " }, { task: "Hack" },
+  for (const change of [{ name: "" }, { email: "nope" }, { company: " " }, { task: "" }, { task: "x".repeat(51) },
     { message: "short" }, { message: "x".repeat(3001) }]) {
     assert.equal(post({ ...good, ...change }).ok, false, JSON.stringify(change).slice(0, 40));
   }
   assert.equal(rows.length, 0);
+});
+
+test("accepts every task offered in the form", () => {
+  const list = read("site/index.html").match(/<select id="task".*?<\/select>/s)[0];
+  const tasks = [...list.matchAll(/<option>([^<]+)/g)].map((match) => match[1]);
+  assert.ok(tasks.length >= 5);
+  const { post } = backend();
+  for (const task of tasks) assert.equal(post({ ...good, task }).ok, true, task);
 });
 
 test("spam trap saves nothing", () => {
