@@ -93,6 +93,7 @@ textarea{min-height:150px;resize:vertical}
 #status{margin:0 0 20px}
 #status:empty{display:none}
 form .button{margin-top:24px}
+#human:not(:empty){margin-top:24px;min-height:65px}
 
 footer{padding-block:32px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}

@@ -46,17 +46,23 @@ After that, every push to `main` runs the tests and publishes `site/`.
 ## Connect the contact form (once)
 
 GitHub Pages can't run server code or write files, so enquiries go to a Google
-Sheet, which you can download as an Excel file.
+Sheet, which you can download as an Excel file. Cloudflare Turnstile checks that
+the sender is human. The form stays off until steps 1 to 3 are done.
 
-1. Create a Google Sheet. Keep it private.
-2. Open **Extensions > Apps Script**, replace the code with
-   `apps-script/Code.gs`, and save.
-3. Select **Deploy > New deployment > Web app**. Set **Execute as** to **Me** and
-   **Who has access** to **Anyone**, then deploy and approve access. This lets
-   visitors send enquiries; it does not let them read the sheet.
-4. Copy the web app address ending in `/exec` into `formEndpoint` in
-   `site/js/config.js`, then push.
-5. Send a test enquiry from the live site and check that it appears.
+1. **Cloudflare:** in the dashboard open **Turnstile > Add widget**. Add the
+   hostname `closeloop.eu` and choose **Managed**. You get two keys:
+   - the **site key** is public and goes in step 3
+   - the **secret key** is private and goes only in step 2, never in this repository
+2. **Google:** open your sheet, then **Extensions > Apps Script**.
+   - Replace the code with `apps-script/Code.gs` and save.
+   - In **Project Settings > Script Properties**, add `TURNSTILE_SECRET` with the
+     secret key as its value.
+   - Select **Deploy > New deployment > Web app**. Set **Execute as** to **Me** and
+     **Who has access** to **Anyone**, then deploy and approve access. Visitors can
+     send enquiries but can't read the sheet.
+3. **Website:** in `site/js/config.js`, set `formEndpoint` to the web app address
+   ending in `/exec` and `turnstileSiteKey` to the site key, then push.
+4. Send a test enquiry from the live site and check that it appears in the sheet.
 
 To get the Excel file: **File > Download > Microsoft Excel (.xlsx)**.
 
@@ -75,7 +81,7 @@ node --test tests/site.test.mjs
 
 ## Still to complete
 
-- [ ] `formEndpoint` and `contactEmail` in `site/js/config.js`
+- [ ] `formEndpoint`, `turnstileSiteKey` and `contactEmail` in `site/js/config.js`
 - [ ] Trademark check for the name "Closeloop"
 - [ ] Bracketed items in `site/privacy.html` and `site/legal.html`
 - [ ] Legal review of both pages

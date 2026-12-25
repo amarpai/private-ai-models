@@ -38,12 +38,37 @@
     status.className = bad ? "bad" : "ok";
   };
 
-  if (!config.formEndpoint) {
+  if (!config.formEndpoint || !config.turnstileSiteKey) {
     button.disabled = true;
     say("○ This form isn't connected yet, so it can't send enquiries." +
       (email ? ` Please email ${email}.` : ""), true);
     return;
   }
+
+  // Cloudflare's human check, loaded only when the visitor nears the form.
+  const human = document.getElementById("human");
+  let widget;
+  const humanFailed = () => say("✗ The human check couldn't load. Please turn off any blocker for this page and reload it" +
+    (email ? `, or email ${email}.` : "."), true);
+  const loadHuman = () => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.onerror = humanFailed;
+    script.onload = () => {
+      widget = window.turnstile.render(human, {
+        sitekey: config.turnstileSiteKey,
+        theme: "dark",
+        size: human.clientWidth < 300 ? "compact" : "flexible",
+        "error-callback": () => { humanFailed(); return true; }
+      });
+    };
+    document.head.append(script);
+  };
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadHuman();
+  }, { rootMargin: "600px" }).observe(form);
 
   const check = (name) => {
     const input = form.elements[name];
@@ -71,6 +96,10 @@
       form.elements[invalid[0]].focus();
       return;
     }
+    if (widget === undefined || !window.turnstile.getResponse(widget)) {
+      say("✗ Please complete the human check, then send again.", true);
+      return;
+    }
     button.disabled = true;
     say("● Sending…");
     try {
@@ -79,13 +108,18 @@
         body: new URLSearchParams(new FormData(form))
       });
       const result = await response.json();
-      if (!result.ok) throw new Error("not saved");
-      form.reset();
-      say("✓ Enquiry received. Thank you, we'll reply by email.");
+      if (result.error === "human") {
+        say("✗ The human check didn't pass. Your text is still here, so please try again.", true);
+      } else {
+        if (!result.ok) throw new Error("not saved");
+        form.reset();
+        say("✓ Enquiry received. Thank you, we'll reply by email.");
+      }
     } catch {
       say("✗ We couldn't confirm your enquiry was saved. Your text is still here, so please try again" +
         (email ? ` or email ${email}.` : " later."), true);
     }
+    window.turnstile.reset(widget); // each check can be used only once
     button.disabled = false;
     status.focus();
   });

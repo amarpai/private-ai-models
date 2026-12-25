@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Closeloop: AI trained for your task</title>
 <meta name="description" content="We train open AI models for one specific task and run them inside your own environment.">
@@ -113,6 +113,7 @@
 <div class="full"><label for="message">Message</label><div class="box"><textarea id="message" name="message" maxlength="3000" required aria-describedby="message-hint message-error"></textarea></div><p class="hint" id="message-hint">Please don't include confidential or personal data.</p><p class="err" id="message-error"></p></div>
 </div>
 <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div id="human"></div>
 <button class="button" type="submit">&gt; Send enquiry</button>
 <p class="hint">We use these details only to answer you. See the <a href="privacy.html">Privacy page</a>.</p>
 </fieldset>

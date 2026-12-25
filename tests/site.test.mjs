@@ -7,7 +7,7 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 // Runs Code.gs with small stand-ins for the Google services.
-function backend() {
+function backend({ secret = "test-secret", human = true } = {}) {
   const rows = [];
   const cache = new Map();
   const sheet = {
@@ -23,6 +23,10 @@ function backend() {
   };
   const context = vm.createContext({
     console: { error() {} },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: () => secret }) },
+    UrlFetchApp: { fetch: (url, { payload }) => ({
+      getContentText: () => JSON.stringify({ success: human && payload.secret === secret && payload.response === "token" })
+    }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) ?? null, put: (k, v) => cache.set(k, v) }) },
     Utilities: { getUuid: () => "id" },
@@ -35,7 +39,8 @@ function backend() {
 
 const good = {
   name: "Test Person", email: "test@example.com", company: "Example",
-  jobTitle: "", task: "Search", message: "We would like to search our policies."
+  jobTitle: "", task: "Search", message: "We would like to search our policies.",
+  "cf-turnstile-response": "token"
 };
 
 test("saves a valid enquiry under a header row", () => {
@@ -59,6 +64,18 @@ test("spam trap saves nothing", () => {
   const { rows, post } = backend();
   post({ ...good, website: "http://spam.example" });
   assert.equal(rows.length, 0);
+});
+
+test("saves nothing unless the human check passes", () => {
+  for (const [options, change, error] of [
+    [{ human: false }, {}, "human"],
+    [{}, { "cf-turnstile-response": "" }, "human"],
+    [{ secret: null }, {}, "failed"]
+  ]) {
+    const { rows, post } = backend(options);
+    assert.equal(post({ ...good, ...change }).error, error);
+    assert.equal(rows.length, 0);
+  }
 });
 
 test("formulas are stored as text", () => {

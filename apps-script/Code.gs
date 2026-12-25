@@ -1,5 +1,7 @@
 /**
  * Receives enquiries from the website and adds them to this Google Sheet.
+ * @OnlyCurrentDoc  Limits this script to the sheet it belongs to.
+ *
  * Set-up steps are in README.md. Download as Excel: File > Download > .xlsx
  */
 const SHEET_NAME = "Enquiries";
@@ -14,6 +16,7 @@ function doPost(e) {
 
     const enquiry = validate_(input);
     if (!enquiry) return reply_({ ok: false, error: "invalid" });
+    if (!isHuman_(input["cf-turnstile-response"])) return reply_({ ok: false, error: "human" });
 
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
@@ -47,6 +50,19 @@ function validate_(input) {
     TASKS.indexOf(v.task) !== -1 &&
     v.message.length >= 20 && v.message.length <= 3000;
   return valid ? v : null;
+}
+
+// Asks Cloudflare whether the visitor passed the check. Nothing is saved without
+// it, so a missing TURNSTILE_SECRET script property blocks every enquiry.
+function isHuman_(token) {
+  const secret = PropertiesService.getScriptProperties().getProperty("TURNSTILE_SECRET");
+  if (!secret) throw new Error("TURNSTILE_SECRET is not set");
+  if (!token || token.length > 2048) return false;
+  const response = UrlFetchApp.fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "post",
+    payload: { secret: secret, response: token }
+  });
+  return JSON.parse(response.getContentText()).success === true;
 }
 
 // A leading apostrophe makes Sheets store the value as text, never a formula.
