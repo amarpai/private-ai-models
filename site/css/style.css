@@ -18,8 +18,9 @@ h3{font-size:17px}
 .skip:focus{left:16px;top:12px;background:var(--bg);padding:10px;z-index:2}
 
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;padding-block:18px}
-.brand{color:var(--ink);text-decoration:none;font-weight:700;padding-block:10px}
-.brand span,.model{color:var(--go)}
+.brand{padding-block:6px}
+.brand img{display:block}
+.model{color:var(--go)}
 nav{display:flex;flex-wrap:wrap;column-gap:24px}
 nav a{color:var(--soft);text-decoration:none;padding-block:10px}
 nav a:hover{color:var(--ink);text-decoration:underline}

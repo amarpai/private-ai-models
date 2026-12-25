@@ -23,6 +23,11 @@ jobs:
           node-version: 24
       - run: node --test tests/site.test.mjs
       - uses: actions/configure-pages@v6
+        id: pages
+      # The 404 page needs full paths, which depend on whether a custom domain is set.
+      - run: sed -i "s#/private-ai-models/#${BASE_PATH%/}/#g" site/404.html
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
