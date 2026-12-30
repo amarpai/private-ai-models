@@ -114,6 +114,7 @@
         if (!result.ok) throw new Error("not saved");
         form.reset();
         say("✓ Enquiry received. Thank you, we'll reply by email.");
+        document.dispatchEvent(new Event("enquiry-saved"));
       }
     } catch {
       say("✗ We couldn't confirm your enquiry was saved. Your text is still here, so please try again" +

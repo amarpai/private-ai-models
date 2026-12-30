@@ -102,5 +102,38 @@ footer a{color:var(--soft);margin-right:20px}
 .doc h2{font-size:21px;margin:36px 0 10px}
 .note{border:1px solid var(--field);padding:14px 16px;max-width:66ch}
 .big{font-size:min(22px,calc(100cqi / 17));color:var(--go);line-height:1.15;margin-bottom:32px}
+/* Ring, the mascot (drawn by js/mascot.js) */
+.mascot{display:block;width:180px;aspect-ratio:196/138;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.mascot .look{transform:translate(var(--x,0),var(--y,0));transition:transform .12s linear}
+.mascot .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.mascot .float{animation:float 1.6s ease-in-out infinite}
+.mascot .slow{animation-duration:3.2s}
+.mascot .wave{transform-origin:121px 80px;animation:wave 2.8s ease-in-out infinite}
+.mascot .lift{animation:lift 1.8s ease-in-out infinite}
+.mascot .scan{animation:scan 3s ease-in-out infinite}
+.mascot .doze{animation:doze 3s ease-in-out infinite}
+.mascot .close{animation:close 4s ease-in-out infinite}
+.mascot.hop svg{animation:hop .5s ease-out}
+@keyframes float{50%{transform:translateY(-3px)}}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes wave{0%,50%,100%{transform:none}10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(16deg)}}
+@keyframes lift{50%{transform:translateY(7px)}}
+@keyframes scan{50%{transform:translate(-5px,-10px)}}
+@keyframes doze{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes close{0%,70%,100%{transform:none}80%{transform:translateX(9px)}90%{transform:translateX(-1px)}}
+@keyframes hop{40%{transform:translateY(-22px)}}
+.art{position:relative}
+.on-box{position:absolute;right:6%;bottom:calc(100% - 9px);width:clamp(110px,34%,180px)}
+.head,.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.head{margin-bottom:24px}
+.head h2{margin-bottom:0}
+.head .mascot{width:104px;flex:none}
+.top{align-items:end}
+.on-form{width:clamp(110px,16vw,170px);flex:none;margin:0 16px -9px 0;position:relative}
+.on-foot{width:96px;margin:0 0 -6px auto}
+@media(max-width:999px){.hero{gap:130px}}
+@media(min-width:900px){.head{display:block;margin:0}.head h2{margin-bottom:28px}.head .mascot{width:190px;margin-top:36px}}
+
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}html{scroll-behavior:auto}}
