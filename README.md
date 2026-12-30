@@ -43,6 +43,12 @@ After that, every push to `main` runs the tests and publishes `site/`.
 | `site/logo-mark.svg` | Symbol only, on dark backgrounds |
 | `site/favicon.svg` | Browser tab icon |
 
+## Mascot
+
+Ring is drawn by `site/js/mascot.js` into every `<span class="mascot" data-pose="...">`.
+Poses: `hello`, `puzzled`, `train`, `search`, `key`, `mail`, `sleep` and `cheer`
+(shown after an enquiry is saved).
+
 ## Connect the contact form (once)
 
 GitHub Pages can't run server code or write files, so enquiries go to a Google
