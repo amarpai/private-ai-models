@@ -51,8 +51,8 @@ ul,ol{list-style:none;margin:0;padding:0}
 .plain li::before{content:"• " / "";color:var(--soft)}
 
 .offers{display:grid;gap:24px;margin-bottom:28px}
-@media(min-width:900px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.offer{container-type:inline-size;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,3vw,32px)}
+@media(min-width:1080px){.offers{grid-template-columns:repeat(3,minmax(0,1fr))}.offer h3{min-height:2.4em}}
+.offer{container-type:inline-size;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2vw,24px)}
 .offer pre{font-size:min(15px,calc(100cqi / 22.5));margin-block:24px}
 .offer .plain li:last-child{margin-bottom:0}
 

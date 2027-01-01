@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Closeloop: AI trained for your task</title>
-<meta name="description" content="We fine-tune open AI models with LoRA, or build a neural network on your own data, and run them inside your environment.">
+<meta name="description" content="We fine-tune open AI models with LoRA, build neural networks on your own data, and connect models to your tools, all inside your environment.">
 <meta property="og:title" content="Closeloop: AI trained for your task">
-<meta property="og:description" content="We fine-tune open AI models with LoRA, or build a neural network on your own data, and run them inside your environment.">
+<meta property="og:description" content="We fine-tune open AI models with LoRA, build neural networks on your own data, and connect models to your tools, all inside your environment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://closeloop.eu/">
 <meta name="theme-color" content="#141413">
@@ -31,7 +31,7 @@
 <div class="wrap hero">
 <div>
 <h1>AI trained for your task. Running in your environment.</h1>
-<p>We fine-tune an open AI model, or build a neural network on your own data, for one job your team needs done. It runs on infrastructure you control.</p>
+<p>We fine-tune an open AI model, build a neural network on your own data, or connect a model to your tools, for one job your team needs done. It runs on infrastructure you control.</p>
 <a class="button" href="#contact">&gt; Discuss your use case</a>
 </div>
 <div class="art" role="img" aria-label="Documents go into a model and checked answers come out, all inside your environment.">
@@ -73,7 +73,7 @@
 </div></section>
 <div class="dots" aria-hidden="true">· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · </div>
 <section id="services"><div class="wrap">
-<h2>Two ways to build your model</h2>
+<h2>Three ways to build your model</h2>
 <div class="offers">
 <article class="offer">
 <h3>LoRA fine-tuning of open models</h3>
@@ -107,14 +107,30 @@ every layer learns from your data</pre>
 <li><b>You get</b> a model built only for your task, often small enough to run without a large GPU.</li>
 </ul>
 </article>
+<article class="offer">
+<h3>Harness engineering with tool calls</h3>
+<pre aria-hidden="true">open model         your tools
+
+○ ○ ○        ┌──▸  <span class="ok">search</span>
+○ ○ ○  ◂─────┼──▸  <span class="ok">database</span>
+○ ○ ○        └──▸  <span class="ok">your apps</span>
+
+stays unchanged    called when needed</pre>
+<p>We build the software around an open model, called a harness. It lets the model call your tools, checks each step and limits what it can do.</p>
+<ul class="plain">
+<li><b>Good for</b> jobs with several steps: look something up, update a record, draft a reply.</li>
+<li><b>You need</b> systems the model can connect to, and clear rules on what it may do.</li>
+<li><b>You get</b> a model that works with live data, often without any training.</li>
+</ul>
+</article>
 </div>
-<p class="soft">Not sure which fits? We compare the options on your examples before you commit.</p>
+<p class="soft">Not sure which fits? We compare the options on your examples before you commit. They can also be combined.</p>
 </div></section>
 <div class="dots" aria-hidden="true">· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · </div>
 <section id="how"><div class="wrap pair">
 <div class="head"><h2>How it works</h2><span class="mascot" data-pose="train" aria-hidden="true"></span></div>
 <ol class="steps">
-<li><h3>Define</h3><p>Agree the task, the data and how success is measured.</p></li><li><h3>Test</h3><p>Compare prompting, document search, fine-tuning and a custom network on real examples.</p></li><li><h3>Train</h3><p>Fine-tune an open model or build your own network, only where testing shows it helps.</p></li><li><h3>Deploy</h3><p>Install it in your cloud or data centre.</p></li><li><h3>Improve</h3><p>Monitor quality and update the model when you agree.</p></li>
+<li><h3>Define</h3><p>Agree the task, the data and how success is measured.</p></li><li><h3>Test</h3><p>Compare prompting, document search, tool calls, fine-tuning and a custom network on real examples.</p></li><li><h3>Build</h3><p>Connect your tools, fine-tune an open model or train your own network, whichever testing supports.</p></li><li><h3>Deploy</h3><p>Install it in your cloud or data centre.</p></li><li><h3>Improve</h3><p>Monitor quality and update the model when you agree.</p></li>
 </ol>
 </div></section>
 <div class="dots" aria-hidden="true">· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · </div>
@@ -150,7 +166,7 @@ every layer learns from your data</pre>
 <div class=""><label for="email">Work email</label><div class="box"><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="email-error"></div><p class="err" id="email-error"></p></div>
 <div class=""><label for="company">Company</label><div class="box"><input id="company" name="company" type="text" maxlength="150" autocomplete="organization" required aria-describedby="company-error"></div><p class="err" id="company-error"></p></div>
 <div class=""><label for="jobTitle">Job title (optional)</label><div class="box"><input id="jobTitle" name="jobTitle" type="text" maxlength="100" autocomplete="organization-title" aria-describedby="jobTitle-error"></div><p class="err" id="jobTitle-error"></p></div>
-<div class="full"><label for="task">Task of interest</label><div class="box"><select id="task" name="task" required aria-describedby="task-error"><option value="">Choose one</option><option>Documents</option><option>Search</option><option>Tickets</option><option>Legacy code</option><option>LoRA fine-tuning</option><option>Custom neural network</option><option>Other</option></select></div><p class="err" id="task-error"></p></div>
+<div class="full"><label for="task">Task of interest</label><div class="box"><select id="task" name="task" required aria-describedby="task-error"><option value="">Choose one</option><option>Documents</option><option>Search</option><option>Tickets</option><option>Legacy code</option><option>LoRA fine-tuning</option><option>Custom neural network</option><option>Harness engineering</option><option>Other</option></select></div><p class="err" id="task-error"></p></div>
 <div class="full"><label for="message">Message</label><div class="box"><textarea id="message" name="message" maxlength="3000" required aria-describedby="message-hint message-error"></textarea></div><p class="hint" id="message-hint">Please don't include confidential or personal data.</p><p class="err" id="message-error"></p></div>
 </div>
 <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
