@@ -41,7 +41,7 @@ After that, every push to `main` runs the tests and publishes `site/`.
 | `site/logo.svg` | Full logo on dark backgrounds |
 | `site/logo-on-light.svg` | Full logo on light backgrounds |
 | `site/logo-mark.svg` | Symbol only, on dark backgrounds |
-| `site/favicon.svg` | Browser tab icon |
+| `site/icon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser tab and phone home screen icons. Rename `icon.svg` when the design changes, because browsers cache tab icons for a long time |
 
 ## Mascot
 
