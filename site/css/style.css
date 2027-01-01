@@ -50,6 +50,12 @@ ul,ol{list-style:none;margin:0;padding:0}
 .plain li{padding-left:2ch;text-indent:-2ch;margin-bottom:14px;max-width:66ch}
 .plain li::before{content:"• " / "";color:var(--soft)}
 
+.offers{display:grid;gap:24px;margin-bottom:28px}
+@media(min-width:900px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.offer{container-type:inline-size;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,3vw,32px)}
+.offer pre{font-size:min(15px,calc(100cqi / 22.5));margin-block:24px}
+.offer .plain li:last-child{margin-bottom:0}
+
 .steps li{position:relative;padding:0 0 28px 4ch;max-width:70ch}
 .steps li::before{content:"●" / "";color:var(--go);position:absolute;left:0}
 .steps li:not(:last-child)::after{content:"│\A│\A│\A│\A│\A│\A│\A│" / "";white-space:pre;color:var(--line);position:absolute;left:0;top:1.6em;bottom:0;overflow:hidden;line-height:1.2}
