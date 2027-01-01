@@ -11,22 +11,6 @@
     slot.hidden = false;
   }
 
-  // Dots travelling along the hero arrows.
-  const flows = document.querySelectorAll(".flow");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const arrow = "─────▸";
-  let tick = 0;
-  if (flows.length) {
-    setInterval(() => {
-      if (document.hidden) return;
-      tick = (tick + 1) % 8;
-      const text = still.matches || tick > 4
-        ? arrow
-        : arrow.slice(0, tick) + "•" + arrow.slice(tick + 1);
-      for (const flow of flows) if (flow.textContent !== text) flow.textContent = text;
-    }, 220);
-  }
-
   const form = document.getElementById("enquiry");
   if (!form) return;
   const status = document.getElementById("status");

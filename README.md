@@ -47,7 +47,7 @@ After that, every push to `main` runs the tests and publishes `site/`.
 
 Ring is drawn by `site/js/mascot.js` into every `<span class="mascot" data-pose="...">`.
 Poses: `hello`, `puzzled`, `train`, `search`, `key`, `mail`, `sleep` and `cheer`
-(shown after an enquiry is saved).
+(shown after an enquiry is saved). The home page uses `hello` and `mail`.
 
 ## Connect the contact form (once)
 
